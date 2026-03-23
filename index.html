@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>종아리 압박밴드 키워드 분석 보고서</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f0f4f8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#0f172a;padding:24px 16px;}
+.wrap{max-width:900px;margin:0 auto;}
+.card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,0.07);margin-bottom:20px;}
+h1{font-size:2rem;font-weight:800;}
+h2{font-size:1.2rem;font-weight:700;color:#0f172a;margin-bottom:16px;}
+h3{font-size:.9rem;font-weight:600;color:#64748b;margin-bottom:4px;}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;}
+.metric-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,0.07);text-align:center;}
+.metric-val{font-size:1.5rem;font-weight:800;color:#0f172a;margin:8px 0 4px;}
+.metric-label{font-size:.8rem;color:#64748b;}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600;}
+.badge-green{background:#d1fae5;color:#065f46;}
+.badge-yellow{background:#fef3c7;color:#92400e;}
+.badge-red{background:#fee2e2;color:#991b1b;}
+.badge-blue{background:#e0f2fe;color:#0369a1;}
+.badge-gray{background:#f1f5f9;color:#475569;}
+.insight{background:#f0f9ff;border-left:3px solid #0284c7;padding:12px 16px;border-radius:0 8px 8px 0;margin-top:16px;font-size:.9rem;}
+table{width:100%;border-collapse:collapse;font-size:.85rem;}
+thead th{background:#0f172a;color:#fff;padding:10px 12px;text-align:left;white-space:nowrap;}
+tbody td{padding:9px 12px;border-bottom:1px solid #f1f5f9;white-space:nowrap;vertical-align:middle;}
+tbody tr:hover{background:#f8fafc;}
+td.td-title{white-space:normal;min-width:280px;}
+.product-link{color:#0f172a;text-decoration:none;}
+.product-link:hover{color:#0284c7;text-decoration:underline;}
+.sortable{cursor:pointer;user-select:none;}
+.sortable::after{content:'⇅';margin-left:4px;opacity:.5;}
+.sortable.asc::after{content:'▲';opacity:1;}
+.sortable.desc::after{content:'▼';opacity:1;}
+.rel-table thead th{background:#334155;}
+.rel-highlight td{background:#eff6ff;font-weight:600;}
+.score-table td,.score-table th{text-align:center;}
+.section-full{max-width:none!important;}
+.chart-wrap{position:relative;height:280px;}
+.chart-wrap-sm{position:relative;height:220px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:640px){.metrics{grid-template-columns:repeat(2,1fr);}.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 1. 헤더 -->
+<div class="card" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);color:#fff;margin-bottom:20px;">
+  <h1 style="color:#fff;">종아리 압박밴드</h1>
+  <p style="color:#94a3b8;margin-top:8px;font-size:.9rem;">키워드 종합 분석 보고서</p>
+  <p style="color:#64748b;font-size:.8rem;margin-top:4px;">분석일: 2026-03-23 &nbsp;|&nbsp; 데이터 기준일: 2026-03-22</p>
+</div>
+
+<!-- 2. 핵심 지표 -->
+<div class="metrics">
+  <div class="metric-card">
+    <h3>상품수</h3>
+    <div class="metric-val">67,539<span style="font-size:1rem;color:#64748b;">개</span></div>
+  </div>
+  <div class="metric-card">
+    <h3>월 검색수</h3>
+    <div class="metric-val">13,410<span style="font-size:1rem;color:#64748b;">회</span></div>
+    <div class="metric-label">PC 1,310 / 모바일 12,100</div>
+  </div>
+  <div class="metric-card">
+    <h3>경쟁강도</h3>
+    <div class="metric-val">5.04</div>
+    <span class="badge badge-green">좋음 (B)</span>
+  </div>
+  <div class="metric-card">
+    <h3>Top10 매출 (6개월)</h3>
+    <div class="metric-val" style="font-size:1.3rem;">1.6억원</div>
+    <div class="metric-label">네이버페이 결제 기준</div>
+  </div>
+</div>
+
+<!-- 3. 트렌드 분석 -->
+<div class="card">
+  <h2>트렌드 분석 (3년)</h2>
+  <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+  <div class="insight">
+    <strong>📈 트렌드: 하락 (-50.9%)</strong><br>
+    최근 3개월 평균 8193회 vs 전년 동기 16690회. 전년 대비 50.9% 감소 추세.
+  </div>
+</div>
+
+<!-- 3-1. 연관 키워드 -->
+<div class="card">
+  <h2>연관 키워드 비교</h2>
+  <table class="rel-table">
+    <thead><tr><th>키워드</th><th>월 검색수</th><th>상품수</th><th>경쟁강도</th><th>Top10 매출 (6개월)</th></tr></thead>
+    <tbody><tr class="rel-highlight"><td>종아리 압박밴드 <span class="badge badge-blue">분석 대상</span></td><td>13,410</td><td>67,539</td><td><span class="badge badge-green">좋음 (B)</span></td><td>1.6억원</td></tr><tr><td>이불압축파우치</td><td>10,310</td><td>52,056</td><td><span class="badge badge-green">좋음 (B)</span></td><td>3.5천만원</td></tr>
+<tr><td>센시아압박밴드</td><td>1,980</td><td>25</td><td><span class="badge badge-green">아주좋음 (A)</span></td><td>-</td></tr>
+<tr><td>의료용 종아리 압박밴드</td><td>410</td><td>6,027</td><td><span class="badge badge-yellow">보통 (C)</span></td><td>-</td></tr>
+<tr><td>얇은허리복대</td><td>2,230</td><td>16,281</td><td><span class="badge badge-yellow">보통 (C)</span></td><td>-</td></tr>
+<tr><td>온러닝클라우드몬스터2</td><td>3,100</td><td>3,685</td><td><span class="badge badge-green">아주좋음 (A)</span></td><td>-</td></tr></tbody>
+  </table>
+</div>
+
+<!-- 3-2. 시즌성 -->
+<div class="card">
+  <h2>시즌성 분석</h2>
+  <div class="chart-wrap"><canvas id="seasonChart"></canvas></div>
+  <div class="insight">
+    <strong>성수기:</strong> 4월(131), 5월(125), 6월(126), 7월(122)<br>
+    <strong>비수기:</strong> 1월(78), 10월(79), 11월(78), 12월(72)
+  </div>
+</div>
+
+<!-- 4. 시장 현황 -->
+<div class="card">
+  <h2>시장 현황 (6개월 네이버페이 기준)</h2>
+  <table>
+    <thead><tr><th>구분</th><th>6개월 매출</th><th>6개월 판매량</th><th>평균 가격</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Top 10</strong></td><td>1.6억원</td><td>7,372개</td><td>17,792원</td></tr>
+      <tr><td><strong>Top 40</strong></td><td>2.3억원</td><td>11,726개</td><td>20,761원</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 5. 타겟 고객 분석 -->
+<div class="card">
+  <h2>타겟 고객 분석</h2>
+  <div class="grid2" style="margin-bottom:20px;">
+    <div>
+      <h3 style="margin-bottom:8px;">기기별 클릭 비율</h3>
+      <div class="chart-wrap-sm"><canvas id="deviceChart"></canvas></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px;">성별 클릭 비율</h3>
+      <div class="chart-wrap-sm"><canvas id="genderChart"></canvas></div>
+    </div>
+  </div>
+  <div style="margin-bottom:20px;">
+    <h3 style="margin-bottom:8px;">연령별 클릭 비율</h3>
+    <div style="position:relative;height:200px;"><canvas id="ageChart"></canvas></div>
+  </div>
+  <div>
+    <h3 style="margin-bottom:8px;">요일별 클릭 비율</h3>
+    <div class="chart-wrap-sm"><canvas id="dayChart"></canvas></div>
+  </div>
+  <div class="insight" style="margin-top:16px;">
+    <strong>핵심 타겟:</strong> 모바일(87%) 중심, 여성(71%) 비율 높음, <strong>40대(30.48%)가 최대 고객층</strong>.
+  </div>
+</div>
+
+<!-- 6. 종합 평가 -->
+<div class="card">
+  <h2>종합 평가</h2>
+  <table class="score-table" style="margin-bottom:20px;">
+    <thead><tr><th>항목</th><th>점수</th><th>등급</th><th>기준값</th></tr></thead>
+    <tbody>
+      <tr><td>시장규모</td><td><strong>1점</strong></td><td><span class="badge badge-yellow">중형</span></td><td>월 검색수 13,410회</td></tr>
+      <tr><td>경쟁강도</td><td><strong>2점</strong></td><td><span class="badge badge-green">좋음 (B)</span></td><td>경쟁강도 5.04</td></tr>
+      <tr><td>트렌드</td><td><strong>0점</strong></td><td><span class="badge badge-red">하락</span></td><td>전년비 -50.9%</td></tr>
+      <tr><td>수익성</td><td><strong>0점</strong></td><td><span class="badge badge-red">낮음</span></td><td>Top10 6개월 1.6억원</td></tr>
+    </tbody>
+  </table>
+  <div style="text-align:center;padding:20px;background:#f8fafc;border-radius:12px;">
+    <div style="font-size:2rem;font-weight:800;color:#d97706;">3점</div>
+    <div style="margin:8px 0;"><span class="badge badge-yellow" style="font-size:1rem;padding:6px 20px;">★☆☆ 신중검토</span></div>
+    <p style="color:#64748b;font-size:.9rem;margin-top:8px;">월 검색수 13,410회 중형 시장, 경쟁강도 좋음(B등급). 트렌드 하락(전년비 -50.9%), Top10 6개월 매출 1.6억원으로 수익성 낮음. 총점 3점 → <strong>★☆☆ 신중검토</strong>.</p>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- 7. 상품 목록 -->
+<div style="padding:0 16px 32px;">
+<div class="card section-full" style="max-width:none;">
+  <h2>상품 목록 (Top 40)</h2>
+  <div style="overflow-x:auto;width:100%;">
+  <table id="productTable">
+    <thead><tr>
+      <th class="sortable" data-col="0" data-type="num">순위</th>
+      <th>이미지</th><th>상품명</th><th>카테고리</th><th>판매처</th><th>셀러등급</th>
+      <th class="sortable" data-col="6" data-type="price">판매가</th>
+      <th>배송비</th>
+      <th class="sortable" data-col="8" data-type="num">찜</th>
+      <th class="sortable" data-col="9" data-type="review">리뷰</th>
+      <th class="sortable" data-col="10" data-type="score">평점</th>
+      <th class="sortable" data-col="11" data-type="date">등록일</th>
+      <th>판매처 수</th>
+    </tr></thead>
+    <tbody>
+<tr><td style="color:#0284c7;font-weight:700;">1</td><td><img src="https://shopping-phinf.pstatic.net/main_1118273/11182733794.21.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/679945028" target="_blank" class="product-link">원더워크 수면용 종아리 압박스타킹 수면 압박밴드 임산부 승무원 다리 붓기</a></td><td>압박보정스타킹</td><td>원더워크</td><td><span class="badge badge-green">빅파워</span></td><td>14,400원</td><td>0원</td><td>376</td><td>1921건</td><td>4.68점</td><td>2017.03</td><td>1</td></tr>
+<tr><td style="color:#0284c7;font-weight:700;">2</td><td><img src="https://shopping-phinf.pstatic.net/main_8990104/89901042147.4.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/12356531430" target="_blank" class="product-link">슬렌더 1+1 허벅지 무릎 종아리 압박스타킹 임산부 압박밴드 수면 러닝 비행기 승무원 산모</a></td><td>압박보정스타킹</td><td>와이케이팜</td><td><span class="badge badge-green">빅파워</span></td><td>21,000원</td><td>4,000원</td><td>325</td><td>489건</td><td>4.93점</td><td>2025.09</td><td>1</td></tr>
+<tr><td style="color:#0284c7;font-weight:700;">3</td><td><img src="https://shopping-phinf.pstatic.net/main_8376396/83763967297.1.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/6219464808" target="_blank" class="product-link">센시안 의료용 임산부 압박 스타킹 종아리 워크 릴렉스 밴드 보존적처치</a></td><td>압박보정스타킹</td><td>센시아</td><td><span class="badge badge-yellow">파워</span></td><td>18,900원</td><td>0원</td><td>638</td><td>1923건</td><td>4.71점</td><td>2022.01</td><td>1</td></tr>
+<tr><td>4</td><td><img src="https://shopping-phinf.pstatic.net/main_8890921/88909210907.6.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/11364700542" target="_blank" class="product-link">압박스타킹 종아리 붓기예방 수면용 임산부 간호사 다리 압박밴드</a></td><td>압박보정스타킹</td><td>위드렉스</td><td><span class="badge badge-gray">새싹</span></td><td>18,400원</td><td>0원</td><td>299</td><td>365건</td><td>4.83점</td><td>2025.01</td><td>1</td></tr>
+<tr><td>5</td><td><img src="https://shopping-phinf.pstatic.net/main_8967992/89679923441.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/12135412736" target="_blank" class="product-link">종아리 압박밴드 얇은 압박스타킹 임산부 산모 수면 잘때 다리 승무원 비행기</a></td><td>압박보정스타킹</td><td>루즈벨</td><td><span class="badge badge-yellow">파워</span></td><td>15,900원</td><td>3,000원</td><td>106</td><td>12건</td><td>4.75점</td><td>2025.07</td><td>1</td></tr>
+<tr><td>6</td><td><img src="https://shopping-phinf.pstatic.net/main_8420402/84204028440.50.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/6659528118" target="_blank" class="product-link">기프트라인 종아리 압박밴드 압박스타킹 잘때 임산부 산모 다리 수면겸용 비동맥</a></td><td>압박보정스타킹</td><td>기프트라인</td><td><span class="badge badge-green">빅파워</span></td><td>18,700원</td><td>0원</td><td>2998</td><td>8376건</td><td>4.79점</td><td>2022.05</td><td>1</td></tr>
+<tr><td>7</td><td><img src="https://shopping-phinf.pstatic.net/main_8359674/83596744804.6.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/6052245316" target="_blank" class="product-link">순수핏 종아리 압박밴드 압박스타킹 임산부 산모 잘때 수면</a></td><td>압박보정스타킹</td><td>순수핏</td><td><span class="badge badge-green">빅파워</span></td><td>23,900원</td><td>0원</td><td>2023</td><td>19373건</td><td>4.81점</td><td>2021.12</td><td>1</td></tr>
+<tr><td>8</td><td><img src="https://shopping-phinf.pstatic.net/main_8483391/84833916207.8.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/7289415885" target="_blank" class="product-link">노멀라이프 종아리압박밴드 보정 의료용 압박스타킹 여자 남자 공용 스킨 S</a></td><td>압박보정스타킹</td><td>노멀 라이프</td><td><span class="badge badge-green">빅파워</span></td><td>11,900원</td><td>0원</td><td>296</td><td>1153건</td><td>4.8점</td><td>2022.09</td><td>1</td></tr>
+<tr><td>9</td><td><img src="https://shopping-phinf.pstatic.net/main_8795300/87953005116.2.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/10408500155" target="_blank" class="product-link">[풀리오본사] 종아리 압박밴드</a></td><td>압박보정스타킹</td><td>풀리오</td><td><span class="badge badge-green">프리미엄</span></td><td>25,900원</td><td>0원</td><td>410</td><td>268건</td><td>4.81점</td><td>2024.06</td><td>1</td></tr>
+<tr><td>10</td><td><img src="https://shopping-phinf.pstatic.net/main_4993797/49937978460.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1050753&infl_path=naver_ep" target="_blank" class="product-link">다이소 붓기 완화 종아리 압박 밴드 M 1050753</a></td><td>압박보정스타킹</td><td>다이소몰</td><td><span class="badge badge-gray">씨앗</span></td><td>3,000원</td><td>3,000원</td><td>1</td><td>외부</td><td>외부</td><td>2024.08</td><td>1</td></tr>
+<tr><td>11</td><td><img src="https://shopping-phinf.pstatic.net/main_5662966/56629668549.20250911114526.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://cr.shopping.naver.com/adcr?x=wk0MYzkZjVGf%2Bt1Aj312Rv%2F%2F%2Fw%3D%3DspAhsl4S5sYjpicmMt3D1298Q0jnJYCwD3ipNQsD%2F99guXtWbhyO5py9dxYZuO5EJ42v%2F8KSMy3VyF4AzdtscCuBtMFyO9T0W2QAeztl%2FDNVIAJ%2FJQ9vsa4G5awamMD3VcVS0eil1tPFW%2B5RHFG%2Bj7hHIjJz4QL5Qjsbg%2Babh%2BA2nABpf%2BZaPfnh2iB7Odft2V2hi3D5tVze930qmB8zpF9yGaSr%2B0dRu37W7MMIB4NFk9Io6iZoAfEBQfsbkhBMBNVlvY543J0sDgiZ98A7y%2BwWoTL5zjk7EQ7MPFLgJJLvg1yFbw3ZTQ21YaIythHu6QFhmzj%2Fyidingr8X75JE6jwkZ1Sh6JJXQmGssAnaj%2BwqM6ZRSlhG93to10SwFNcTfe51xbspUvDcgX%2BnMeHJgVVd6Z%2BmZ5fvTALbBBPmfKLmnGLANk9TjQtjOEdf9xG%2FpliFg1sNgF%2BEMXasooQMBCEhb%2B5%2BbgCLWD5ufmjwVaCtWmtzT04As7pXnn6cszEfzxmyn192YFGMi3T%2FF3tjdWgI8TiKP8cHkV6%2FPaxvskjbpxcNjnTW5FQUCdRLQu4tyHDqUrGIWr%2FufzWHn4dgAms5g9qSb2uU2uoDZwxyADpKpTAWVgcag1qhBXWBmuIGc04IKdi2g2OyfRIxpa9Laq7tqgpUiEqJoaeg%2BBSThC%2FHVw1s6DZUVeRWmNf%2BOEWJZwZ%2BX4Dx%2F7Uxq4vqV%2F%2FcC28mJilCco0y0jeJjykzpphRN64mBm9G8QruBkLDcHT6m8blTbyjhk9XYwg1UDExxFgji54BjwHbAsuoSGnIHgVvU2Y6hEEwGxc1AZfON9sL4VRAH%2BsMDObarUodGweR8Q%3D%3D&nvMid=56629668549&catId=50004025" target="_blank" class="product-link">아리싹밴드 종아리 허벅지 전용 압박밴드</a></td><td>압박보정스타킹</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>24,440원</td><td>묶음</td><td>46</td><td>297건</td><td>4.81점</td><td>2025.09</td><td>7</td></tr>
+<tr><td>12</td><td><img src="https://shopping-phinf.pstatic.net/main_8110304/81103045376.2.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/3558528042" target="_blank" class="product-link">수면 압박스타킹 다리 종아리 허벅지 잘때 압박 스타킹 밴드 임산부 타이즈</a></td><td>압박보정스타킹</td><td>COSTMALL</td><td><span class="badge badge-green">빅파워</span></td><td>8,920원</td><td>3,000원</td><td>283</td><td>1561건</td><td>4.47점</td><td>2018.09</td><td>1</td></tr>
+<tr><td>13</td><td><img src="https://shopping-phinf.pstatic.net/main_8450270/84502706624.6.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/6958206302" target="_blank" class="product-link">[1+1] 올풋케어 종아리 압박밴드 수면 승무원 간호사 임산부 압박스타킹</a></td><td>압박보정스타킹</td><td>올풋케어</td><td><span class="badge badge-yellow">파워</span></td><td>20,900원</td><td>0원</td><td>50</td><td>546건</td><td>4.75점</td><td>2022.07</td><td>1</td></tr>
+<tr><td>14</td><td><img src="https://shopping-phinf.pstatic.net/main_3822361/38223611566.20250316171635.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://cr.shopping.naver.com/adcr?x=5JkTVQtNjAl5iTXGtN%2BFq%2F%2F%2F%2Fw%3D%3DsXLTAS9Rfc9Ve5rWC1NJf%2FSH9ZFimG6BUPxbcghCR6BW46jB88avTD%2BmqgSUtkoTHE003GJok8L27jc11Q7vcG83xgp4obEh0tUj5q28TCnzchmkq%2FtHUbt%2B1uzDCAeDR8WHVRwEubJ%2BwAXWWvUUCDHhi6m5Qw5Ao2rA7Ph4B5awWZrEYQ116BAvI15nmwoIvdkDQo3v4br9jHHm5fekc5Els1M9xucXxkPPt7QTmSRFr6kdrp7BvT8OlwZ7P37Yy9v%2BHby1nnYALdG3BwmH8PXPp7B%2FiX0pEKoxlFWjB%2Fx0EReHPGrP7VynrcHbBnFaLDSly2552Yh7jCOhmUWWinXZzWuh1Yi56Pj8tkvi1BIFSMkijzqInU9yYBLbNjuZX3zv8XrHfJkD96c4ABdLuxMv%2BjB2erv%2BZ%2Brrs5VHOiTRLlIk0uAh1LVcUK1nkYRMYGxppX%2Fj8lNl%2FZsCZRm3AidI4ZgIWDIv50yvmBg%2FSOQPXzSewB6K%2F32sQGN4nPEEOrk37NSzMqQHL1jdl%2BqGeC%2BFpbkQsKmk197SyDYkfBvZ1sz6cT0sFpMDMhIDk%2Fxml1YTMBpKrRqeFzuQ53Op9VjYyXUeonz8Wo4FEFL0gEqOI%2Fr8apbvyvt25NGEtCUaSErsKAVrixvOlNK6T0RevNaaKkYWfg8CQAHNPkj%2FinWR%2FcgKwS8vPIq6ggTh%2B09%2F8dGKY6oq%2BZ3FwxWyf6LXU6LsD%2FS9I%2B2LxwdjijZ9qy3BeYpJq7GmZh%2FsM9McvkSFYKnHZAJd29DEUhdnBlV%2BkxPoLRdeTzJJo5DQ5ovPMjEUvoSIH2BrsmmuXocjuJo7DMYdRKUqvRvt8MqHugaub%2B4VsN%2FiAcjmtIwlTUFZwg6A%3D&nvMid=38223611566&catId=50004025" target="_blank" class="product-link">압박스타킹 탄력스타킹 남자종아리압박밴드 남성 남성용</a></td><td>압박보정스타킹</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>7,330원</td><td>묶음</td><td>10</td><td>328건</td><td>4.67점</td><td>2023.02</td><td>12</td></tr>
+<tr><td>15</td><td><img src="https://shopping-phinf.pstatic.net/main_8275352/82753526119.37.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/5209004384" target="_blank" class="product-link">아리핏 종아리압박밴드 압박스타킹 간호사 승무원 임산부 다리 수면 기본형 베이지</a></td><td>압박보정스타킹</td><td>아리핏</td><td><span class="badge badge-gray">새싹</span></td><td>19,800원</td><td>3,000원</td><td>538</td><td>19058건</td><td>4.75점</td><td>2020.11</td><td>1</td></tr>
+<tr><td>16</td><td><img src="https://shopping-phinf.pstatic.net/main_8398558/83985582032.2.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/6441081699" target="_blank" class="product-link">에스티핏 압박스타킹 종아리 압박밴드 종아리형 간호사</a></td><td>압박보정스타킹</td><td>널스캠퍼스</td><td><span class="badge badge-yellow">파워</span></td><td>18,800원</td><td>3,000원</td><td>182</td><td>1497건</td><td>4.78점</td><td>2022.05</td><td>1</td></tr>
+<tr><td>17</td><td><img src="https://shopping-phinf.pstatic.net/main_8565272/85652723109.1.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/8108222786" target="_blank" class="product-link">[1+1]기프트라인 종아리 압박밴드 압박스타킹 다리 붓기빼기 정맥순환패턴 비동맥</a></td><td>압박보정스타킹</td><td>기프트라인</td><td><span class="badge badge-green">빅파워</span></td><td>30,800원</td><td>0원</td><td>510</td><td>713건</td><td>4.79점</td><td>2023.09</td><td>1</td></tr>
+<tr><td>18</td><td><img src="https://shopping-phinf.pstatic.net/main_8229304/82293041685.3.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/4748519972" target="_blank" class="product-link">발가락 압박 스타킹 수면 종아리 밴드 잘때 다리 붓기 빼기 레그쉐이퍼 임산부 유발</a></td><td>압박보정스타킹</td><td>페누스</td><td><span class="badge badge-green">빅파워</span></td><td>15,600원</td><td>0원</td><td>172</td><td>260건</td><td>4.53점</td><td>2019.12</td><td>1</td></tr>
+<tr><td>19</td><td><img src="https://shopping-phinf.pstatic.net/main_8561794/85617948404.3.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/8073448081" target="_blank" class="product-link">빅사이즈압박스타킹 임산부 남자 종아리 압박밴드 다풀다</a></td><td>압박보정스타킹</td><td>자연주의뷰티</td><td><span class="badge badge-gray">씨앗</span></td><td>22,900원</td><td>3,000원</td><td>106</td><td>379건</td><td>4.82점</td><td>2023.02</td><td>1</td></tr>
+<tr><td>20</td><td><img src="https://shopping-phinf.pstatic.net/main_8420402/84204022308.10.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/6659521986" target="_blank" class="product-link">기프트라인 압박스타킹 종아리압박밴드 빅사이즈 정맥순환패턴 남자 수면겸용 혈류관리밴드 비동맥</a></td><td>압박보정스타킹</td><td>기프트라인</td><td><span class="badge badge-green">빅파워</span></td><td>18,700원</td><td>0원</td><td>178</td><td>245건</td><td>4.79점</td><td>2022.05</td><td>1</td></tr>
+<tr><td>21</td><td><img src="https://shopping-phinf.pstatic.net/main_4222016/42220164622.20230828105850.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://cr.shopping.naver.com/adcr?x=0jE6UeVodHyim3YW0t4rRf%2F%2F%2Fw%3D%3DsBBB8tCqqrXbqfVm2bVSSvP8%2BaF45C2TjWDdOa7A1S6AuXtWbhyO5py9dxYZuO5EJ42v%2F8KSMy3VyF4AzdtscCqI7w1SCyIdfj2D9OvkYlm9IAJ%2FJQ9vsa4G5awamMD3VcVS0eil1tPFW%2B5RHFG%2Bj7hHIjJz4QL5Qjsbg%2Babh%2BA2nABpf%2BZaPfnh2iB7Odft2V2hi3D5tVze930qmB8zpF9yGaSr%2B0dRu37W7MMIB4NFk9Io6iZoAfEBQfsbkhBMBY1u7G1NUxhi%2BE%2B3jqg5gORoxKEc9QJp72CtQ7ecu5Djg1yFbw3ZTQ21YaIythHu6QFhmzj%2Fyidingr8X75JE6jwkZ1Sh6JJXQmGssAnaj%2BwqM6ZRSlhG93to10SwFNcTfe51xbspUvDcgX%2BnMeHJgVVd6Z%2BmZ5fvTALbBBPmfKLmnGLANk9TjQtjOEdf9xG%2FbbnM4KeAHASrXtkHMphOkCEhb%2B5%2BbgCLWD5ufmjwVaCtWmtzT04As7pXnn6cszEfzxmyn192YFGMi3T%2FF3tjdWgI8TiKP8cHkV6%2FPaxvskgCOw67OeE4wyWIybRg2%2FYbyHDqUrGIWr%2FufzWHn4dgAms5g9qSb2uU2uoDZwxyADqH8EwuOnRfBdKl0811be2cWnZ4YeQ6Lq1lWFRL4yCBCnsX8C%2FwLhfZyvau3voS4HqBPpBGW0y15jEcAqBWNy6hlr%2FTUoQLdwQEXhlWAptKrZTL3ruaVJreZl%2BplMuLoOqE2uFyP6GkNHg%2BDZGL7hSaByjoAlPDPHyU4LNsPWcFFiNU0I7g3TRz6B614oCvOL9B0CIl3BeKsFF2drF%2B%2BsFv&nvMid=42220164622&catId=50004025" target="_blank" class="product-link">발란스핏 종아리형 압박 밴드 스타킹 1 + 1</a></td><td>압박보정스타킹</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>58,800원</td><td>묶음</td><td>2</td><td>260건</td><td>4.76점</td><td>2023.08</td><td>3</td></tr>
+<tr><td>22</td><td><img src="https://shopping-phinf.pstatic.net/main_5920547/59205470718.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://giftline.kr/product/detail.html?product_no=12&cate_no=24&display_group=1&cafe_mkt=naver_ks&mkt_in=Y&ghost_mall_id=naver&ref=naver_open" target="_blank" class="product-link">[12차완판] 기프트라인 종아리 압박밴드 압박스타킹</a></td><td>압박보정스타킹</td><td>기프트라인공식몰</td><td><span class="badge badge-gray">씨앗</span></td><td>18,700원</td><td>0원</td><td>0</td><td>외부</td><td>외부</td><td>2026.03</td><td>1</td></tr>
+<tr><td>23</td><td><img src="https://shopping-phinf.pstatic.net/main_8918809/89188093505.1.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/11643583039" target="_blank" class="product-link">로브로이 종아리 압박 밴드 임산부 붓기 스타킹 -슬림케어 무발</a></td><td>압박보정스타킹</td><td>LOVLOY</td><td><span class="badge badge-gray">새싹</span></td><td>19,900원</td><td>3,500원</td><td>114</td><td>88건</td><td>4.86점</td><td>2025.03</td><td>1</td></tr>
+<tr><td>24</td><td><img src="https://shopping-phinf.pstatic.net/main_5255580/52555807779.20250402183036.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://cr.shopping.naver.com/adcr?x=aCsvqx5mg8D1uxwDOl%2BhB%2F%2F%2F%2Fw%3D%3Ds6hyDXTUB%2B1OWE8EGVaUyY96btuCO3bk6CHjeRkQp1f246jB88avTD%2BmqgSUtkoTHE003GJok8L27jc11Q7vcG6F17XRPlQoBdGykJ2wxnurchmkq%2FtHUbt%2B1uzDCAeDR8WHVRwEubJ%2BwAXWWvUUCDHhi6m5Qw5Ao2rA7Ph4B5awWZrEYQ116BAvI15nmwoIvdkDQo3v4br9jHHm5fekc5Els1M9xucXxkPPt7QTmSRFr6kdrp7BvT8OlwZ7P37YydhOKfJtjFLtNLw4zdk2iWSnHSsW3HtKqC0BJAmG%2FcKsEReHPGrP7VynrcHbBnFaLDSly2552Yh7jCOhmUWWinXZzWuh1Yi56Pj8tkvi1BIFSMkijzqInU9yYBLbNjuZX3zv8XrHfJkD96c4ABdLuxMv%2BjB2erv%2BZ%2Brrs5VHOiTRLlIk0uAh1LVcUK1nkYRMYjByZtVf2XG0isd36uhbxqnTU%2FviOnWHCNIyQi35ye9PXzSewB6K%2F32sQGN4nPEEOrk37NSzMqQHL1jdl%2BqGeC%2BFpbkQsKmk197SyDYkfBvanAzL652vyuY9YlDnujoZTYvKQhmK0SFq7TEVpStrw9zYyXUeonz8Wo4FEFL0gEqOqx54rzcPeA5elZf5fomEez4ddnCoEQUAv%2FdAPSWFbP9JSLh2M4qJpMcloglZugEsMNWqm0DvkMeSVXKTxCBtyvjpSE%2Fl81KPpVWsU%2Bo0vP1iExZEUxOZ8xPXuJ0J75JS08fl5sSPRIB8Zz%2FlhzBj8aVgF5gDioj0sczmHh0Dg7e0YqODGrokhRVbPzMT0uhOCqA6%2BrrPkSkQjk3bFq%2FUy&nvMid=52555807779&catId=50004025" target="_blank" class="product-link">프로스펙스피트니스 스킨핏 종아리 의료용압박밴드</a></td><td>압박보정스타킹</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>10,900원</td><td>묶음</td><td>10</td><td>778건</td><td>4.76점</td><td>2025.01</td><td>44</td></tr>
+<tr><td>25</td><td><img src="https://shopping-phinf.pstatic.net/main_8716753/87167535797.4.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/9623033527" target="_blank" class="product-link">컴피리빙라이프 압박스타킹 종아리압박밴드 간호사 승무원 임산부 다리 수면 컴피리빙핏</a></td><td>압박보정스타킹</td><td>컴피리빙라이프</td><td><span class="badge badge-green">빅파워</span></td><td>18,800원</td><td>0원</td><td>728</td><td>1882건</td><td>4.75점</td><td>2023.12</td><td>1</td></tr>
+<tr><td>26</td><td><img src="https://shopping-phinf.pstatic.net/main_3114718/31147186618.20231214155827.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://cr.shopping.naver.com/adcr?x=opJPt2dRO0bt4CCETPl7Sf%2F%2F%2Fw%3D%3DsLW7Hw7MDWUMJDGLTMrOLOS5kaZoACBE9nNxcCckX2%2Fsm5KAl3IeeeWyaLgkYWX7L2xnXY0T22MR7s7HtFUjHN1WX%2FSK5uJVlh5cyzstrBDjIt9ELSj9ZgOwWGT6cXiS3REtlzJ3G3RM2I7zsrZ%2FCLEYfaafNMHN%2B8n69wjWiXsG3tksorYIAAqQsXKI7UUb2dEi4N5UY8iQUURtK%2Frk3cUgAn8lD2%2BxrgblrBqYwPdWug%2B9sjA7rHdeMLkY%2BwIMUHf5yt2eBdNDscR28ahdKGWE8fo92cyH0bGm5%2Bxn5uE7Jkup5I781rMJx6cZ73UOgF75JL9syW%2FEmtgfDsefWIPakoB87DBdWyXr0P334tmMzY3BQYf34mK6dWSS%2Fbuzx5fOcFoTQpCSobSmqE7NXpbngnxQ7ssMZd09T0OjyjIxearTBvydD1LUI3JWpCADIIiU8C4tsJRfn7aQuAjrcEGovNxFWzA781dOsDXmXgY1AWw0dVhxVeQ8yuM%2FdNZBIIMscpTLwisb9mZsdVEhnPLRZ1bLc3%2Fo9zqG6CptQ7AJbYwddx4lmJ7sqAhewn7QAXcudt6zGgDYit3MohjE4KsJNwq1uz90grO3af8wD%2BcUhOh2By8xY5AAEpFhihsy%2BCmhaR7xFe4gMcbluFuu3itfWuUOipmPDQnoJWFLy438NbbLxceCp%2BAglZL3%2BRkIY8jR8gVF8FlQ9pItE8Zzc8iTkaOvDtzDhKjkXTE3B3gxHHGyKltureOTXQlIqu2oyEs8cFUTVf2EXpmSuc9bAhBTcTNH03gb%2BKgvJ1bb8%2FQK%2FwSs4CXhwbF8E0%2BU8a2e4aGimR4pR27mrh1IoDTOSgA%3D%3D&nvMid=31147186618&catId=50004025" target="_blank" class="product-link">너스키니 스키니핏 종아리 압박스타킹 압박밴드 간호사용품</a></td><td>압박보정스타킹</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>14,900원</td><td>묶음</td><td>13</td><td>1098건</td><td>4.8점</td><td>2022.03</td><td>1</td></tr>
+<tr><td>27</td><td><img src="https://shopping-phinf.pstatic.net/main_3785619/37856191455.20230210144955.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://cr.shopping.naver.com/adcr?x=J7IqMaYSDPVyCM%2FHOAfK6v%2F%2F%2Fw%3D%3Ds4r3n4tPK%2Bcc8lNQ2RjBR1gwYlkm4Cr6Q6nEWiDRQbiom5KAl3IeeeWyaLgkYWX7LU4Xaj%2B22WgPrg%2F%2BniMCHGlLsmDGEGGZcaHuogTZQ2MDIt9ELSj9ZgOwWGT6cXiS3REtlzJ3G3RM2I7zsrZ%2FCLEYfaafNMHN%2B8n69wjWiXsG3tksorYIAAqQsXKI7UUb2dEi4N5UY8iQUURtK%2Frk3cUgAn8lD2%2BxrgblrBqYwPdWug%2B9sjA7rHdeMLkY%2BwIMUB2zGpq4ucVRyNAds%2BzoSimE8fo92cyH0bGm5%2Bxn5uE7Jkup5I781rMJx6cZ73UOgF75JL9syW%2FEmtgfDsefWIPakoB87DBdWyXr0P334tmMzY3BQYf34mK6dWSS%2Fbuzx5fOcFoTQpCSobSmqE7NXpbngnxQ7ssMZd09T0OjyjIxearTBvydD1LUI3JWpCADIk7TrBP4HcsJ%2Bs7qefa1e%2FmovNxFWzA781dOsDXmXgY1AWw0dVhxVeQ8yuM%2FdNZBIIMscpTLwisb9mZsdVEhnPLRZ1bLc3%2Fo9zqG6CptQ7AIj6X8x0zg53Le2awtQY9%2FGXcudt6zGgDYit3MohjE4Kpj5I1b3DHFX77IBwUnfK0D8yj1plDx66pWfs0pjW9FGMvR8NK6vjbaUT8iw6Zb0Q0oEcBJh1IrkZp3Bb93NL7J8yn0J%2BCTXpKFIXC4Yqy2xdqkv3feJSUQf5bFaAi4ouQ1q4RxHKdKf%2Fyis4rudz3RXFNFpTU6UlClKCGKJR3J90c6Y1%2FRyrgnXYhurhHONO1dznR4EhPC6BI08fc6TT2xWkbDrUFJ2hBG8QaB8WVzn&nvMid=37856191455&catId=50004025" target="_blank" class="product-link">BYC 종아리 압박밴드 SWG1300</a></td><td>압박보정스타킹</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>3,850원</td><td>묶음</td><td>12</td><td>381건</td><td>4.43점</td><td>2023.02</td><td>37</td></tr>
+<tr><td>28</td><td><img src="https://shopping-phinf.pstatic.net/main_8391701/83917016659.18.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/6372516326" target="_blank" class="product-link">하트플로우 종아리압박밴드 수면 압박스타킹 임산부 다리 붓기</a></td><td>압박보정스타킹</td><td>하트플로우</td><td><span class="badge badge-gray">씨앗</span></td><td>15,200원</td><td>0원</td><td>30</td><td>1038건</td><td>4.75점</td><td>2022.03</td><td>1</td></tr>
+<tr><td>29</td><td><img src="https://shopping-phinf.pstatic.net/main_1132765/11327652695.14.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/717871961" target="_blank" class="product-link">압박 보정스타킹 종아리 허벅지 보정 압박 밴드 기모 살색 임산부 직장인 승무원</a></td><td>압박보정스타킹</td><td>마른파이브</td><td><span class="badge badge-blue">플래티넘</span></td><td>12,900원</td><td>2,500원</td><td>417</td><td>1712건</td><td>4.59점</td><td>2017.04</td><td>1</td></tr>
+<tr><td>30</td><td><img src="https://shopping-phinf.pstatic.net/main_8959330/89593305037.7.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/12048794338" target="_blank" class="product-link">종아리 압박밴드 압박스타킹 임산부 하지정맥 빅사이즈 다리 남자 붓기</a></td><td>압박보정스타킹</td><td>예메디케어</td><td><span class="badge badge-gray">새싹</span></td><td>19,900원</td><td>0원</td><td>79</td><td>60건</td><td>4.87점</td><td>2025.07</td><td>1</td></tr>
+<tr><td>31</td><td><img src="https://shopping-phinf.pstatic.net/main_8392796/83927963514.6.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/6383463181" target="_blank" class="product-link">렉스하이 압박밴드 종아리 압박스타킹 수면 승무원</a></td><td>압박보정스타킹</td><td>디스크 프랜드</td><td><span class="badge badge-yellow">파워</span></td><td>12,900원</td><td>0원</td><td>478</td><td>4889건</td><td>4.72점</td><td>2022.03</td><td>1</td></tr>
+<tr><td>32</td><td><img src="https://shopping-phinf.pstatic.net/main_5772755/57727556045.20251112091744.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://cr.shopping.naver.com/adcr?x=qWQzpfVEIlhYmzBjn7Zh5P%2F%2F%2Fw%3D%3DsnzWDNoFWYcOaGQPps6wYkF6961J7qByi3YejVOY%2BX6gm5KAl3IeeeWyaLgkYWX7LSBx5JzMo%2FVhqhxahXr4G6A7iA5O83K1f20qN0vGjgsLIt9ELSj9ZgOwWGT6cXiS3REtlzJ3G3RM2I7zsrZ%2FCLEYfaafNMHN%2B8n69wjWiXsG3tksorYIAAqQsXKI7UUb2dEi4N5UY8iQUURtK%2Frk3cUgAn8lD2%2BxrgblrBqYwPdWug%2B9sjA7rHdeMLkY%2BwIMU1b6Dr2MU79GUgwPC4iJiPGE8fo92cyH0bGm5%2Bxn5uE7Jkup5I781rMJx6cZ73UOgF75JL9syW%2FEmtgfDsefWIPakoB87DBdWyXr0P334tmMzY3BQYf34mK6dWSS%2Fbuzx5fOcFoTQpCSobSmqE7NXpbngnxQ7ssMZd09T0OjyjIxearTBvydD1LUI3JWpCADINKlmu2mAua8qhSYouxD9pWovNxFWzA781dOsDXmXgY1AWw0dVhxVeQ8yuM%2FdNZBIIMscpTLwisb9mZsdVEhnPLRZ1bLc3%2Fo9zqG6CptQ7AJ6WB0dRndoftDPa0Gd%2B0KzXcudt6zGgDYit3MohjE4Kpj5I1b3DHFX77IBwUnfK0DUzuA3C5qxXscVE90XW6mnZ02z%2BSL8OGAUWuj%2FH3osvaiCDhorvyNVFlshR2F0NxbRiOuwhKrN7dvbYoESJqnovvdB%2B9LIqKnJS2C58jHl%2Fy%2B%2B9WncZCtG0hS3mgpKOnXx1m%2B7gGSDeQ3PFBPfJteH9JAuJ2OmyLmSehTPMcd6o7%2BGBoyQkiFtSLwcV09cBvckFzuJ6WQYavH4Ls9mzCZFkk2ZP20d3dwVa7cYDgARww4SwcLvxUEucVmH%2BcOht40%3D&nvMid=57727556045&catId=50004025" target="_blank" class="product-link">종아리 압박 밴드 임산부 압박 스타킹 다리 붓기 탄력 스타킹</a></td><td>압박보정스타킹</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>8,800원</td><td>묶음</td><td>0</td><td>478건</td><td>4.64점</td><td>2025.11</td><td>2</td></tr>
+<tr><td>33</td><td><img src="https://shopping-phinf.pstatic.net/main_8818012/88180125264.3.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/10635619454" target="_blank" class="product-link">종아리 압박밴드 압박스타킹 여행용 기내 비행기 수면 빅사이즈 약압 아리진심</a></td><td>압박보정스타킹</td><td>BODYJINSIM</td><td><span class="badge badge-gray">씨앗</span></td><td>18,700원</td><td>3,000원</td><td>243</td><td>315건</td><td>4.83점</td><td>2024.07</td><td>1</td></tr>
+<tr><td>34</td><td><img src="https://shopping-phinf.pstatic.net/main_5467614/54676140966.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1062206&infl_path=naver_ep" target="_blank" class="product-link">다이소 신영스타킹 by 비너스 종아리 압박 밴드 1062206</a></td><td>압박보정스타킹</td><td>다이소몰</td><td><span class="badge badge-gray">씨앗</span></td><td>3,000원</td><td>3,000원</td><td>0</td><td>외부</td><td>외부</td><td>2025.05</td><td>1</td></tr>
+<tr><td>35</td><td><img src="https://shopping-phinf.pstatic.net/main_4993815/49938152380.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1050755&infl_path=naver_ep" target="_blank" class="product-link">다이소 붓기 완화 종아리 압박 밴드 S 1050755</a></td><td>압박보정스타킹</td><td>다이소몰</td><td><span class="badge badge-gray">씨앗</span></td><td>3,000원</td><td>3,000원</td><td>1</td><td>외부</td><td>외부</td><td>2024.08</td><td>1</td></tr>
+<tr><td>36</td><td><img src="https://shopping-phinf.pstatic.net/main_8590666/85906663633.2.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/8362163310" target="_blank" class="product-link">바이필 달라핏 종아리 압박밴드 압박스타킹 간호사 임산부 승무원 다리 붓기 3단계 보정</a></td><td>압박보정스타킹</td><td>쿨웨이</td><td><span class="badge badge-green">빅파워</span></td><td>24,000원</td><td>3,000원</td><td>11</td><td>202건</td><td>4.96점</td><td>2023.04</td><td>1</td></tr>
+<tr><td>37</td><td><img src="https://shopping-phinf.pstatic.net/main_8736227/87362275730.3.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/9817773457" target="_blank" class="product-link">원더워크 종아리 압박스타킹 압박밴드 간호사 임산부 승무원</a></td><td>압박보정스타킹</td><td>원더워크</td><td><span class="badge badge-green">빅파워</span></td><td>21,800원</td><td>0원</td><td>38</td><td>405건</td><td>4.75점</td><td>2024.01</td><td>1</td></tr>
+<tr><td>38</td><td><img src="https://shopping-phinf.pstatic.net/main_8955040/89550408906.3.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/12005898218" target="_blank" class="product-link">로브로이 종아리 압박 밴드 2세트 임산부 붓기 스타킹 -슬림케어 무발</a></td><td>압박보정스타킹</td><td>LOVLOY</td><td><span class="badge badge-gray">새싹</span></td><td>34,900원</td><td>3,500원</td><td>57</td><td>90건</td><td>4.8점</td><td>2025.06</td><td>1</td></tr>
+<tr><td>39</td><td><img src="https://shopping-phinf.pstatic.net/main_8451458/84514585446.4.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/6970085124" target="_blank" class="product-link">땡스마이레그 허벅지 종아리 압박스타킹, 비동맥 수면 임산부 잘때 승무원 압박밴드</a></td><td>압박보정스타킹</td><td>땡스마이레그</td><td><span class="badge badge-yellow">파워</span></td><td>29,800원</td><td>0원</td><td>96</td><td>118건</td><td>4.69점</td><td>2023.10</td><td>1</td></tr>
+<tr><td>40</td><td><img src="https://shopping-phinf.pstatic.net/main_1247611/12476114823.1.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/2233682017" target="_blank" class="product-link">메디큐토 수면 압박스타킹 종아리압박밴드 M L</a></td><td>압박보정스타킹</td><td>미니멀라블 구매대행</td><td><span class="badge badge-gray">새싹</span></td><td>22,900원</td><td>6,900원</td><td>23</td><td>140건</td><td>4.51점</td><td>2017.10</td><td>1</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</div>
+
+<script>
+const vertLine={id:'vertLine',beforeDraw(chart){const{ctx,chartArea,tooltip}=chart;if(!tooltip._active||!tooltip._active.length)return;const x=tooltip._active[0].element.x;ctx.save();ctx.beginPath();ctx.moveTo(x,chartArea.top);ctx.lineTo(x,chartArea.bottom);ctx.lineWidth=1;ctx.strokeStyle='rgba(2,132,199,0.3)';ctx.stroke();ctx.restore();}};
+new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:["23.03", "23.04", "23.05", "23.06", "23.07", "23.08", "23.09", "23.10", "23.11", "23.12", "24.01", "24.02", "24.03", "24.04", "24.05", "24.06", "24.07", "24.08", "24.09", "24.10", "24.11", "24.12", "25.01", "25.02", "25.03", "25.04", "25.05", "25.06", "25.07", "25.08", "25.09", "25.10", "25.11", "25.12", "26.01", "26.02"],datasets:[{label:'월 검색수',data:[9270, 28530, 28760, 26140, 22980, 21630, 18430, 13810, 11790, 9360, 10610, 14930, 16510, 17180, 15350, 16990, 17880, 14340, 14080, 13170, 13510, 16780, 17310, 15980, 20760, 14860, 13840, 15580, 15600, 13650, 12320, 9610, 10830, 7490, 8140, 8950],borderColor:'#0284c7',backgroundColor:'rgba(2,132,199,0.08)',borderWidth:2,pointRadius:3,pointHoverRadius:5,fill:true,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#fff',titleColor:'#0f172a',bodyColor:'#64748b',borderColor:'#e2e8f0',borderWidth:1},datalabels:{display:false}},scales:{x:{grid:{color:'#f1f5f9'},ticks:{maxTicksLimit:12,font:{size:11}}},y:{grid:{color:'#f1f5f9'},ticks:{font:{size:11}}}}},plugins:[vertLine]});
+
+const sVals=[78, 86, 100, 131, 125, 126, 122, 107, 97, 79, 78, 72];
+new Chart(document.getElementById('seasonChart'),{type:'bar',plugins:[ChartDataLabels],data:{labels:['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],datasets:[{data:sVals,backgroundColor:["#94a3b8", "#94a3b8", "#0284c7", "#059669", "#059669", "#059669", "#059669", "#0284c7", "#94a3b8", "#94a3b8", "#94a3b8", "#94a3b8"],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',font:{size:11,weight:'bold'},formatter:v=>v,color:'#0f172a'}},scales:{x:{grid:{display:false}},y:{grid:{color:'#f1f5f9'},min:0,max:160}}}});
+
+new Chart(document.getElementById('deviceChart'),{type:'bar',plugins:[ChartDataLabels],data:{labels:['모바일','PC'],datasets:[{data:[87,12],backgroundColor:['#0284c7','#94a3b8'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',font:{size:13,weight:'bold'},formatter:v=>v+'%',color:'#0f172a'}},scales:{x:{grid:{display:false}},y:{grid:{color:'#f1f5f9'},min:0,max:100}}}});
+
+new Chart(document.getElementById('genderChart'),{type:'bar',plugins:[ChartDataLabels],data:{labels:['여성','남성'],datasets:[{data:[71,28],backgroundColor:['#ec4899','#0284c7'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',font:{size:13,weight:'bold'},formatter:v=>v+'%',color:'#0f172a'}},scales:{x:{grid:{display:false}},y:{grid:{color:'#f1f5f9'},min:0,max:100}}}});
+
+new Chart(document.getElementById('ageChart'),{type:'bar',plugins:[ChartDataLabels],data:{labels:["10\ub300", "20\ub300", "30\ub300", "40\ub300", "50\ub300", "60\ub300"],datasets:[{data:[3.45, 14.92, 21.52, 30.48, 21.91, 7.71],backgroundColor:'#0284c7',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'right',font:{size:11,weight:'bold'},formatter:v=>v+'%',color:'#0f172a'}},scales:{x:{grid:{color:'#f1f5f9'}},y:{grid:{display:false}}}}});
+
+new Chart(document.getElementById('dayChart'),{type:'bar',plugins:[ChartDataLabels],data:{labels:["\uc6d4", "\ud654", "\uc218", "\ubaa9", "\uae08", "\ud1a0", "\uc77c"],datasets:[{data:[14.81, 14.94, 14.84, 14.8, 13.62, 12.84, 14.15],backgroundColor:'#0284c7',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',font:{size:11,weight:'bold'},formatter:v=>v+'%',color:'#0f172a'}},scales:{x:{grid:{display:false}},y:{grid:{color:'#f1f5f9'}}}}});
+
+(function(){const parseVal=(text,type)=>{const t=text.trim();if(t==='-'||t==='외부'||t==='묶음')return -Infinity;if(type==='num')return parseFloat(t.replace(/,/g,''))||0;if(type==='price')return parseFloat(t.replace(/[,원]/g,''))||0;if(type==='review')return parseFloat(t.replace(/[,건]/g,''))||0;if(type==='score')return parseFloat(t.replace('점',''))||0;if(type==='date')return t;return t;};let sortCol=null,sortDir=1;document.querySelectorAll('th.sortable').forEach(th=>{th.addEventListener('click',()=>{const col=parseInt(th.dataset.col),type=th.dataset.type;if(sortCol===col){sortDir*=-1;}else{sortCol=col;sortDir=1;}document.querySelectorAll('th.sortable').forEach(h=>h.classList.remove('asc','desc'));th.classList.add(sortDir===1?'asc':'desc');const tbody=th.closest('table').querySelector('tbody');const rows=Array.from(tbody.querySelectorAll('tr'));rows.sort((a,b)=>{const av=parseVal(a.querySelectorAll('td')[col]?.innerText||'',type);const bv=parseVal(b.querySelectorAll('td')[col]?.innerText||'',type);if(av===-Infinity&&bv===-Infinity)return 0;if(av===-Infinity)return 1;if(bv===-Infinity)return -1;return typeof av==='string'?av.localeCompare(bv)*sortDir:(av-bv)*sortDir;});rows.forEach(r=>tbody.appendChild(r));});})})();
+</script>
+</body>
+</html>
